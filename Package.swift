@@ -1,13 +1,8 @@
 // swift-tools-version: 6.0
 import PackageDescription
 
-// As Command Line Tools trazem o Testing.framework fora do caminho padrão do SwiftPM
-// (e não trazem XCTest). Ver docs/dev-setup.md e docs/specs/CHANGELOG.md.
-let cltFrameworks = "/Library/Developer/CommandLineTools/Library/Developer/Frameworks"
-let cltLibs = "/Library/Developer/CommandLineTools/Library/Developer/usr/lib"
-let testSwift: [SwiftSetting] = [.unsafeFlags(["-F", cltFrameworks])]
-let testLink: [LinkerSetting] = [.unsafeFlags(["-F", cltFrameworks, "-Xlinker", "-rpath", "-Xlinker", cltFrameworks, "-Xlinker", "-rpath", "-Xlinker", cltLibs])]
-
+// Nas Command Line Tools (sem Xcode), os testes rodam via `scripts/test.sh`
+// (ver docs/dev-setup.md): ele passa as flags do Testing.framework pela linha de comando.
 let package = Package(
     name: "AeroPilot",
     platforms: [.macOS(.v14)],
@@ -23,9 +18,9 @@ let package = Package(
             name: "AeroPilotApp",
             dependencies: ["AgentCore", "AnthropicClient", "MacPlatform", "VoiceInput"]
         ),
-        .testTarget(name: "AgentCoreTests", dependencies: ["AgentCore"], swiftSettings: testSwift, linkerSettings: testLink),
-        .testTarget(name: "AnthropicClientTests", dependencies: ["AnthropicClient"], swiftSettings: testSwift, linkerSettings: testLink),
-        .testTarget(name: "MacPlatformTests", dependencies: ["MacPlatform"], swiftSettings: testSwift, linkerSettings: testLink),
+        .testTarget(name: "AgentCoreTests", dependencies: ["AgentCore"]),
+        .testTarget(name: "AnthropicClientTests", dependencies: ["AnthropicClient"]),
+        .testTarget(name: "MacPlatformTests", dependencies: ["MacPlatform"]),
     ],
     swiftLanguageModes: [.v6]
 )
