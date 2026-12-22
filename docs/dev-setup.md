@@ -5,7 +5,7 @@ Pré-requisitos: macOS 14+, Swift 6.x das Command Line Tools (sem Xcode). Nada a
 ## Compilar, testar e rodar
 ```sh
 swift build
-swift test
+scripts/test.sh                         # use este no lugar de `swift test`
 scripts/bundle.sh [--debug|--release]   # gera build/AeroPilot.app
 open build/AeroPilot.app                # ícone de avião na barra de menus; "Sair" encerra
 ```
@@ -13,10 +13,10 @@ O app tem `LSUIElement = true`: não aparece no Dock nem abre janela.
 
 ## Testes nas Command Line Tools
 Verificado em 2026-12-22 (Swift 6.3.3, CLT, macOS 26.7.3 Intel):
-- `import XCTest` **não** compila (as CLT não trazem o XCTest).
-- `import Testing` só compila porque `Package.swift` aponta os alvos de teste para
-  `/Library/Developer/CommandLineTools/Library/Developer/Frameworks` (flags `-F` e `-rpath`).
-- Situação do runner: ver o CHANGELOG (entrada F0.1). Não presuma que `swift test` executa os testes só porque o build termina.
+- `import XCTest` **não** compila (as CLT não trazem o XCTest). Usamos `swift-testing`.
+- O `Testing.framework` está em `/Library/Developer/CommandLineTools/Library/Developer/Frameworks`, fora do caminho padrão.
+- **`swift test` puro sai com código 0 sem executar nenhum teste.** Causa: o `runner.swift` gerado pelo SwiftPM é compilado sem `-F`, então `#if canImport(Testing)` é falso e o `main` do runner não chama o entry point.
+- **Use `scripts/test.sh`**, que passa `-Xswiftc -F`, `-Xlinker -F` e os `-rpath` necessários. Confira sempre a linha `Test run with N tests in … passed` na saída: sem ela, nada rodou.
 
 ## Certificado de assinatura "AeroPilot Dev" (passo manual)
 Sem ele, `scripts/bundle.sh` assina ad-hoc e as permissões TCC precisam ser reconcedidas a cada build.

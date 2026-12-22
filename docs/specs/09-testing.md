@@ -7,7 +7,7 @@
 4. **Manual E2E**: roteiro abaixo no Mac real, com o resultado registrado.
 5. **Verificação do log** (`scripts/verify-log.py`, criado em T21 só com a stdlib do Python): no modo `.all`, toda `action` mutante é precedida imediatamente por `confirmation(allow)` e `revalidation(valid)` do mesmo `cardID`; nenhum `cardID` aparece em mais de uma `action`.
 
-Framework: `swift-testing` (`import Testing`, `@Test`, `#expect`). No T00, confirme que `swift test` roda com `Testing` nas Command Line Tools; se não rodar, use XCTest e registre no CHANGELOG.
+Framework: `swift-testing` (`import Testing`, `@Test`, `#expect`), verificado no F0.1 nas Command Line Tools. Rode com `scripts/test.sh` (ver [dev-setup](../dev-setup.md)); `swift test` puro sai com 0 sem executar testes.
 
 **Regra:** nenhum teste automatizado posta eventos reais, captura a tela ou exige permissões TCC.
 
