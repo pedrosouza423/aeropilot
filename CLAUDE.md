@@ -25,7 +25,7 @@ AeroPilot é um protótipo de app nativo para macOS (barra de menus) em que um a
 ## Comandos
 ```sh
 swift build                       # compila todos os targets
-swift test                        # testes unitários e de integração com fakes
+scripts/test.sh                   # testes (use este, não `swift test` puro: nas CLT o puro sai com 0 SEM rodar testes; ver docs/dev-setup.md)
 scripts/bundle.sh                 # gera build/AeroPilot.app assinado (ver T00)
 open build/AeroPilot.app          # executa o app (permissões TCC exigem o .app, não o binário solto)
 ```
@@ -36,7 +36,7 @@ O ambiente tem **apenas Command Line Tools** (sem Xcode). Não crie `.xcodeproj`
 - `AgentCore` importa apenas `Foundation`, nunca AppKit, SwiftUI ou CoreGraphics.
 - Nada de `try!`, `fatalError` ou force unwrap fora de testes.
 - Erros de domínio tipados (`enum ...Error: Error`) com mensagens em pt-BR para a UI.
-- Testes com `swift-testing` (`import Testing`). Se o T00 constatar que o CLT não oferece `Testing`, use XCTest e registre no CHANGELOG.
+- Testes com `swift-testing` (`import Testing`); verificado no T00/F0.1: as CLT oferecem `Testing` (não `XCTest`), rodando via `scripts/test.sh`. Sempre confira no output a linha "Test run with N tests … passed".
 - Strings de UI em `Localizable` (pt-BR padrão).
 
 ## Mapa do código (alvo)
