@@ -1,0 +1,12 @@
+{
+  "_comment": "Formato conforme docs/specs/03-agent-loop.md (Resposta) e https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool.md, conferido em 2026-12-22. Exemplo escrito à mão (não é captura real da API).",
+  "id": "msg_01", "type": "message", "role": "assistant", "model": "claude-sonnet-5-5",
+  "content": [
+    {"type": "thinking", "thinking": "", "signature": "EqQBCkYIBxgCKkA-assinatura-opaca"},
+    {"type": "text", "text": "Vou clicar no botão 'Novo documento'."},
+    {"type": "tool_use", "id": "toolu_01", "name": "left_click", "toolset_name": "computer", "input": {"coordinate": [412, 230], "text": "shift"}},
+    {"type": "tool_use", "id": "toolu_02", "name": "ask_user", "input": {"question": "Qual janela?", "kind": "clarification", "details": null}}
+  ],
+  "stop_reason": "tool_use", "stop_sequence": null,
+  "usage": {"input_tokens": 6311, "output_tokens": 318, "cache_creation_input_tokens": 5120, "cache_read_input_tokens": 0, "campo_futuro": 1}
+}
