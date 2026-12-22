@@ -3,6 +3,9 @@
 ## Fase 0: Especificação (concluída nesta etapa)
 Specs `00`–`11`, ADRs 0001–0006 e backlog T00–T21 (MVP) + T22–T25 (condicionais, pós-MVP).
 
+## Marco F0: fatia fina executável (antes do T01)
+Protótipo conversacional para uso pessoal neste Mac: push-to-talk, balões na tela, ciclo Sonnet → ação confirmada → nova captura, dry-run inicial. Segurança reduzida e documentada como temporária. Ver [F0](../backlog/F0-fatia-fina.md).
+
 ## Fase 1: MVP (backlog T00–T21)
 Objetivo: um app de barra de menus que executa tarefas curtas com segurança no display principal.
 Inclui RF01–RF16: texto e voz push-to-talk, captura, 17 ações do toolset, `ask_user`, `open_application`, confirmação por ação com revalidação (padrão: toda ação mutante), classificador de intervenções, limitações documentadas, kill switch, takeover, overlay, onboarding, limites, log, dry-run e ajustes. Também: provedor Anthropic atrás da camada `ProviderAdapter`, modelo padrão `claude-sonnet-5-5` com seleção e teste de compatibilidade, e acompanhamento de uso e custo estimado com teto por tarefa (RF17–RF18; [spec 11](11-providers-models-cost.md)).
@@ -13,7 +16,8 @@ Inclui RF01–RF16: texto e voz push-to-talk, captura, 17 ações do toolset, `a
 |---|---|---|
 | Ferramenta `read_ui` (árvore AX da janela da frente como texto) | Cliques semânticos, menos capturas, leitura exata de texto | Limitar a profundidade e o tamanho; passa pela política (apps bloqueados) |
 | Vários monitores | Usuários com monitor externo | Captura do display com a janela em foco ou imagem composta; geometria por display |
-| Resposta falada (TTS) | Uso sem olhar a tela | `AVSpeechSynthesizer`, só o resumo final |
+| Resposta falada (TTS) melhorada | Uso sem olhar a tela | Já existe opcional desde a F0; aqui: escolha de voz, velocidade e interrupção por fala |
+| Escuta contínua (sem segurar atalho) | Conversa mais natural | Detecção de fala com indicador permanente; riscos de disparo acidental e de privacidade avaliados antes |
 | Streaming SSE | Narração em tempo real e menor latência percebida | `eager_input_streaming` não se aplica ao toolset; streaming só dos blocos `text` (thinking nunca é exibido) |
 | Tarefas longas | Mais de 50 passos | Preserved thinking impede podar o histórico livremente: usar compactação (beta) ou `prefix_mismatch_behavior: "drop_block"`; ver a doc de computer use, seção Context management |
 | UI de histórico de sessões | Revisar o que o agente fez | Lê os JSONL |

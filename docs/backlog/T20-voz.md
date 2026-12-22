@@ -2,6 +2,8 @@
 
 **Depende de:** T07, T15 · **RFs:** RF02 · **Specs:** [06-voice.md](../specs/06-voice.md)
 
+> **Após a F0:** o push-to-talk com envio automático e a voz de resposta opcional já existem ([F0](F0-fatia-fina.md)); esta tarefa completa a spec 06 (idiomas, estados, erros, testes) e marca só o que tiver evidência.
+
 ## Objetivo
 Ditar a instrução segurando um atalho, com reconhecimento **somente on-device**.
 

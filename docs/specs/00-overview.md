@@ -53,7 +53,7 @@ Cada uma tem um **padrão provisório**, que o executor usa até o usuário deci
 |---|---|---|---|
 | D1 | Modelo e effort padrão | `claude-sonnet-5-5`, `effort: "medium"`; no roteiro E2E medir também Sonnet `low`/`high`, `claude-opus-5-5` `medium` e `claude-haiku-5-5` `medium` (sucesso, passos, latência, tokens e custo estimado) | Usuário, após T21 |
 | D2 | Atalhos globais | Invocar `⌃⌥Space`; parar `⌃⌥⌘.` (+ `Esc` só durante a execução); push-to-talk `⌃⌥V` | Usuário; configurável |
-| D3 | Voz: revisar ou enviar ao soltar | Preenche o campo e envia com Enter; opção "enviar ao soltar" | Usuário |
+| D3 | Voz: revisar ou enviar ao soltar | **Decidido (usuário, 2026-12-22):** enviar ao soltar (`voice.autoSend = true`), para conversa; opção de revisar antes nos Ajustes | — |
 | D4 | Log de sessão | Ligado, sem imagens, retenção de 7 dias | Usuário |
 | D5 | Listas de apps bloqueados / alto risco | Ver [07-safety-privacy.md](07-safety-privacy.md#listas-padrão-de-apps) | Usuário; editável em Ajustes |
 | D6 | Assinatura local | Certificado autoassinado "AeroPilot Dev"; fallback ad-hoc | Usuário cria o certificado (passo manual em T00) |
@@ -61,6 +61,8 @@ Cada uma tem um **padrão provisório**, que o executor usa até o usuário deci
 | D10 | Modelo local | Fora do MVP, não padrão; benchmark opcional T24 com instalação aprovada pelo usuário | Usuário decide se roda T24 |
 | D11 | Teto de gasto estimado por tarefa | US$ 2,00, editável ou desligável; alerta mensal desligado | Usuário |
 | ~~D12~~ | Codex como backend | **Não integrar:** sem API documentada de Computer Use para terceiros; fica como alternativa de produto, de uso independente (spec 11 §2.3) | — |
+| ~~D13~~ | Primeiro marco executável | **Decidido (usuário, 2026-12-22):** fatia fina [F0](../backlog/F0-fatia-fina.md) antes do T01: protótipo conversacional (push-to-talk + balões na tela), confirmação de toda ação mutante, dry-run inicial, limitações temporárias documentadas | — |
+| ~~D14~~ | Respostas faladas (TTS) | **Decidido:** opcional desde a F0, desligado por padrão (`voice.speakReplies = false`) | — |
 | ~~D8~~ | Modo de confirmação padrão | **Decidido (usuário, 2026-12-22):** `.all`, ou seja, confirmar toda ação mutante, uma por vez, com revalidação; o usuário pode mudar para `.riskyOnly` depois, com aviso | — |
 | D7 | `fallbacks: "default"` (beta `server-side-fallback-2026-07-01`) | Ligado, se a doc viva confirmar que o fallback aceita o toolset; senão, desligado | Executor valida em T05 e registra aqui |
 
