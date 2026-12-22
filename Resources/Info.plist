@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleIdentifier</key><string>dev.aeropilot.app</string>
+    <key>CFBundleName</key><string>AeroPilot</string>
+    <key>CFBundleDisplayName</key><string>AeroPilot</string>
+    <key>CFBundleExecutable</key><string>AeroPilot</string>
+    <key>CFBundlePackageType</key><string>APPL</string>
+    <key>CFBundleVersion</key><string>1</string>
+    <key>CFBundleShortVersionString</key><string>0.1.0</string>
+    <key>LSMinimumSystemVersion</key><string>14.0</string>
+    <key>LSUIElement</key><true/>
+    <key>NSHighResolutionCapable</key><true/>
+    <key>NSMicrophoneUsageDescription</key>
+    <string>O AeroPilot usa o microfone apenas enquanto você segura o atalho de fala (push-to-talk), para transcrever seu pedido.</string>
+    <key>NSSpeechRecognitionUsageDescription</key>
+    <string>O AeroPilot usa o reconhecimento de fala para transcrever seu pedido falado, no próprio Mac, enquanto você segura o atalho de fala.</string>
+</dict>
+</plist>
