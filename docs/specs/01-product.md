@@ -46,6 +46,9 @@ Usuário técnico (o dono do repositório) que quer automatizar **tarefas curtas
 - **Takeover:** se o usuário clicar ou digitar fisicamente durante a execução, o agente **pausa** após a ação atômica em curso. O painel mostra "Pausado: você assumiu o controle" com os botões **Retomar** e **Parar**. Retomar tira uma captura nova e avisa o modelo de que a tela pode ter mudado.
 - **Continuação:** depois de parar ou concluir, o usuário pode digitar uma nova instrução na mesma sessão ("na verdade, salve como rascunho.txt").
 
+### J0 — Conversa com balões (fatia fina F0, base da experiência)
+Você segura `⌃⌥V`, fala e solta; a transcrição aparece num balão e é enviada. O Sonnet responde em **balões na tela** (só texto destinado a você): mensagens somem sozinhas; perguntas e confirmações ficam até você responder. Antes de cada ação mutante, o balão **aponta para o alvo** com Permitir/Negar. Detalhes em [F0](../backlog/F0-fatia-fina.md#experiência-alvo).
+
 ### J6 — Pergunta do agente
 O agente chama `ask_user` ("Encontrei duas planilhas chamadas Orçamento. Qual devo abrir?"). O painel mostra a pergunta e um campo de resposta. Sem resposta em 120 s, o modelo recebe "Sem resposta (timeout)." e deve encerrar ou seguir um caminho seguro.
 
@@ -129,4 +132,4 @@ A identidade visual (ícone de avião estilizado, cores) é original. Use SF Sym
 | `usage.capInactive` | "Custo desconhecido: o teto de gasto está inativo nesta tarefa." |
 
 ## Fora do MVP
-Respostas faladas (TTS), vários monitores, tarefas com mais de 50 passos, agendamento, receitas, árvore de acessibilidade como percepção, execução em segundo plano, distribuição e notarização. **Provedor OpenAI e modelo local** (condicionais: T22–T25); **Codex** não é integrável (spec 11 §2.3). Ver [10-roadmap.md](10-roadmap.md).
+Vários monitores, tarefas com mais de 50 passos, agendamento, receitas, árvore de acessibilidade como percepção, execução em segundo plano, distribuição e notarização. **Provedor OpenAI e modelo local** (condicionais: T22–T25); **Codex** não é integrável (spec 11 §2.3). Ver [10-roadmap.md](10-roadmap.md).

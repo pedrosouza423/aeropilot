@@ -212,6 +212,8 @@ Se o usuário interagir com outros apps enquanto o cartão está aberto, isso n�
 | A10 | Fadiga de confirmação | O usuário aprova tudo sem ler | Atraso de 1 s no Permitir; cartão objetivo com o efeito em destaque; aviso de incerteza visível; métricas de taxa de aprovação no log para calibrar a Fase 2 |
 
 ## Limitações conhecidas
+
+> Durante a fatia fina F0, valem também as [limitações temporárias da F0](../backlog/F0-fatia-fina.md#limitações-temporárias-da-f0-aceitas-pelo-usuário) (sem revalidação, sem classificador, política mínima), que saem com T10–T17.
 Estas limitações devem aparecer no onboarding (resumidas), no README e nos testes (como comportamentos esperados, não como bugs):
 
 1. **Efeito de cliques e textos não é inferível com certeza.** Um clique num navegador ou app web pode enviar, publicar, comprar ou apagar; o mesmo vale para Enter. O AeroPilot não vê o DOM nem a lógica do app. O cartão mostra "efeito não verificável" e a revisão humana é a salvaguarda.

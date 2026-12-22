@@ -1,7 +1,8 @@
 # 06 — Voz (push-to-talk)
 
 ## Escopo do MVP
-- Só **entrada** por voz (fala → texto). Resposta falada (TTS) fica na Fase 2.
+- **Entrada** por voz (fala → texto), com **envio automático ao soltar** por padrão (D3), para conversar. As respostas aparecem em balões na tela ([F0](../backlog/F0-fatia-fina.md#balões)).
+- **Resposta falada opcional** (D14): `AVSpeechSynthesizer` com voz do sistema pt-BR, desligada por padrão (`voice.speakReplies`); lê só balões de mensagem e pergunta; nunca fala enquanto o push-to-talk está pressionado.
 - **Push-to-talk:** segurar o atalho (padrão `⌃⌥V`) para ouvir; soltar para encerrar. Sem wake word e sem escuta contínua.
 - Reconhecimento **on-device obrigatório** (`SFSpeechRecognitionRequest.requiresOnDeviceRecognition = true`). Se `SFSpeechRecognizer(locale:)?.supportsOnDeviceRecognition == false`, a voz fica **desabilitada** com o aviso "Reconhecimento de voz no dispositivo indisponível para <idioma>. Baixe o idioma em Ajustes do Sistema > Teclado > Ditado." Não há fallback para servidor.
 - Idiomas: `pt-BR` (padrão) e `en-US`, configuráveis.
@@ -23,9 +24,10 @@ Implementação: `SpeechRecognizer` com `AVAudioEngine` (tap no `inputNode`, buf
 ## Fluxo
 1. Atalho pressionado (keyDown do hotkey Carbon) → se faltar autorização, pedir Microfone e Fala (primeiro uso) → `start`. O painel abre e mostra "Ouvindo…" com o medidor de nível.
 2. `partial` atualiza o campo de texto ao vivo (substituindo o texto ditado, preservando o que o usuário já tinha digitado antes).
-3. Atalho solto (keyUp) → `stop` → `final` fixa o texto. Com `voice.autoSend = true` e texto não vazio, envia automaticamente; senão, o foco fica no campo para Enter.
+3. Atalho solto (keyUp) → `stop` → `final` fixa o texto. Com `voice.autoSend = true` (**padrão**) e texto não vazio, envia automaticamente e mostra a transcrição num balão por 2 s; com `false`, o foco fica no campo para Enter.
 4. Limite de 60 s por fala; ao atingir, `stop` automático.
-5. Durante a execução do agente, o push-to-talk ainda funciona para **preencher** o campo da próxima instrução, mas nunca envia automaticamente enquanto o agente está em `running`.
+5. Durante a execução do agente, o push-to-talk ainda funciona para **preparar** a próxima mensagem, mas nunca envia automaticamente enquanto o agente está em `running`; o balão avisa "Mensagem guardada; envio quando a tarefa terminar." Uma pergunta aberta do `ask_user` é exceção: a fala vira a resposta.
+6. Se o reconhecimento on-device não existir para o idioma **neste Mac** (verificar na F0.6), a voz fica desativada e o texto continua disponível; reconhecimento via servidor só com decisão explícita do usuário.
 
 Hotkey com keyUp: Carbon `RegisterEventHotKey` + `kEventHotKeyReleased` (sem precisar de Monitoramento de Entrada).
 
