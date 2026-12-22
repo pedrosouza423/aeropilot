@@ -23,16 +23,15 @@ Também previsto no MVP: **escolha de modelo** (Ajustes, com botão "Testar mode
 Este Mac (MacBook Pro 16" 2019, i9-9980HK, 64 GB, Radeon Pro 5300M 4 GB) está no macOS 26 Tahoe, a **última versão principal para Macs Intel**; as atualizações de segurança devem continuar por cerca de três anos. Vale instalar a 26.7.4 por conta própria.
 
 ## Estado real (2026-12-22)
-- **Repositório:** `/Users/pedro.souza423/Documents/GitHub/aeropilot` (branch `main`).
+- **Repositório:** [github.com/pedrosouza423/aeropilot](https://github.com/pedrosouza423/aeropilot), branch `main` (abra a pasta onde você o clonou).
 - **Só documentação.** Não existe código-fonte (`.swift`), `Package.swift`, script ou teste. Nada foi compilado, executado ou testado. Nenhuma dependência foi instalada.
-- **Nada foi commitado.** O único commit é o inicial (`9a7511a`). Estão pendentes de commit: `README.md` (modificado), `CLAUDE.md` e todo o diretório `docs/` (novos).
+- **Documentação commitada e mergeada** na `main` (PR #1). O plano da fatia fina F0 vem num PR seguinte.
 - **Ambiente verificado:** MacBook Pro 16" 2019 (i9-9980HK, 64 GB, Radeon Pro 5300M 4 GB), macOS 26.7.3 (Intel), Swift 6.3 com **Command Line Tools apenas (sem Xcode)**. Ainda não foi verificado se `swift test` funciona com `swift-testing` nesse ambiente; isso é o primeiro passo do T00.
-- **Próxima tarefa:** **T00 — Bootstrap** ([backlog/T00-bootstrap.md](backlog/T00-bootstrap.md)). Nenhuma tarefa do backlog foi iniciada.
+- **Próximo passo:** **F0 — Fatia fina** ([backlog/F0-fatia-fina.md](backlog/F0-fatia-fina.md)), começando pelo F0.1 (que é o T00 inteiro). Protótipo conversacional: você fala (push-to-talk), o Sonnet responde em balões na tela e cada ação passa por um balão de confirmação. Nenhuma tarefa foi iniciada.
 
 ## Pendências e decisões em aberto
 | Item | Situação | Onde |
 |---|---|---|
-| Commit da documentação | Pendente: você decide quando commitar | `git status` |
 | D1 — modelo e effort padrão | Aberta; padrão provisório **Sonnet 5.5 / `medium`**; decidir após medir sucesso, tokens e custo no T21 | [specs/00-overview.md](specs/00-overview.md#decisões-em-aberto) |
 | D2–D6 — atalhos, voz, log, listas de apps, assinatura | Abertas, com padrões provisórios | idem |
 | D7 — `fallbacks` server-side | Validar na doc viva durante o T05 | idem |
@@ -59,11 +58,11 @@ Este Mac (MacBook Pro 16" 2019, i9-9980HK, 64 GB, Radeon Pro 5300M 4 GB) está n
 | Histórico de mudanças nas specs | [specs/CHANGELOG.md](specs/CHANGELOG.md) |
 
 ## Passo a passo no VS Code com o Claude Code
-1. **Abra a pasta** `/Users/pedro.souza423/Documents/GitHub/aeropilot` no VS Code e abra o painel do Claude Code.
-2. **(Opcional, recomendado)** Faça o commit da documentação antes de começar, para separar specs e código: `git add CLAUDE.md README.md docs && git commit -m "Specs, ADRs e backlog do MVP"`.
+1. **Abra a pasta do repositório** no VS Code e abra o painel do Claude Code.
+2. **Atualize a `main`:** `git switch main && git pull`.
 3. **Selecione o Sonnet:** no Claude Code, digite `/model` e escolha o Sonnet mais recente. Isso define o modelo que **escreve o código**; o modelo que o **app** usa em execução (`claude-sonnet-5-5` por padrão) é outra configuração, definida nas specs e nos Ajustes do app.
-4. **Descubra a próxima tarefa:** em [backlog/README.md](backlog/README.md), siga a ordem da tabela e pegue a **primeira tarefa cujos critérios de aceite ainda não estão todos marcados** e cujas dependências estão concluídas. Hoje é o **T00**. As tarefas **T22–T25 são condicionais**: só comece se você decidir, depois do T21.
-5. **Cole o prompt abaixo** trocando `Txx` pela tarefa.
+4. **Descubra a próxima tarefa:** em [backlog/README.md](backlog/README.md), siga a ordem da tabela e pegue a **primeira tarefa cujos critérios de aceite ainda não estão todos marcados** e cujas dependências estão concluídas. Hoje é a **F0** (passos F0.1–F0.6, um PR cada); depois dela, o T01. As tarefas **T22–T25 são condicionais**: só comece se você decidir, depois do T21.
+5. **Cole o prompt abaixo** no primeiro chat; nos seguintes, peça só "continue no próximo passo".
 6. **Teste cada etapa:** ao fim da tarefa, rode você mesmo no terminal `swift build` e `swift test` (e, a partir do T00, `scripts/bundle.sh && open build/AeroPilot.app` quando a tarefa envolver o app). Para tarefas com critérios manuais, execute-os e anote o resultado no arquivo da tarefa.
 7. **Revise o resultado:** leia o diff (`git diff`), confira se cada critério de aceite marcado tem evidência real (teste que passou ou verificação manual feita) e se a spec ou o CHANGELOG foram atualizados quando houve divergência. Se quiser, peça uma revisão com `/code-review`.
 8. **Commit por tarefa** (`Txx: resumo`), só depois da revisão. Então volte ao passo 4.
@@ -77,12 +76,23 @@ Cuidados:
 
 ## Prompt para colar no Sonnet
 ```
-Você vai implementar o AeroPilot a partir das specs deste repositório. Ainda pode não haver nenhum código: confira o estado real com git status e com a lista de arquivos, e não presuma que algo foi implementado ou testado.
+Você vai continuar o AeroPilot. Até agora só existe documentação: confira o estado real com git status e a lista de arquivos, e não presuma que algo foi implementado ou testado.
 
-1. Leia CLAUDE.md, docs/CONTINUAR.md, docs/specs/00-overview.md e docs/backlog/README.md.
-2. Trabalhe só na tarefa Txx (docs/backlog/Txx-*.md). Confirme que as dependências dela estão concluídas; se não estiverem, pare e me diga.
-3. Leia apenas as seções de spec e ADR que a tarefa cita. Para T10–T16, leia também docs/specs/07-safety-privacy.md por inteiro. Se a tarefa tocar em provedor, modelo, uso ou custo, leia docs/specs/11-providers-models-cost.md e o ADR-0006; o MVP usa só a Anthropic (padrão claude-sonnet-5-5) e T22–T25 são condicionais.
-4. Implemente seguindo a spec. Não instale dependências nem crie .xcodeproj. Nunca prometa economia de custo em textos ou docs. Se precisar divergir, atualize a spec e o docs/specs/CHANGELOG.md.
-5. Rode swift build e swift test e mostre a saída real. Marque um critério de aceite só com evidência; critérios manuais ficam desmarcados com instruções para eu verificar.
-6. Termine com: o que mudou, a saída dos testes, os critérios pendentes e os riscos. Não faça commit sem eu pedir.
+1. Leia CLAUDE.md, docs/CONTINUAR.md, docs/specs/00-overview.md, docs/backlog/README.md e docs/backlog/F0-fatia-fina.md.
+
+2. Organize o trabalho no GitHub com o gh. Antes de criar qualquer coisa, me mostre a lista e espere a minha aprovação.
+   - Milestone "F0 — Fatia fina": uma issue por passo F0.1 a F0.6, com os critérios de aceite da F0 que cada passo cobre.
+   - Milestones dos sprints, uma issue por tarefa ("Txx: <nome>", link para docs/backlog/Txx-*.md, dependências e critérios como checklist):
+     Sprint 1: T01, T02, T03, T04, T06, T07 · Sprint 2: T05, T10, T11, T12, T13 · Sprint 3: T08, T09, T14, T15, T16, T17, T18 · Sprint 4: T19, T20, T21.
+     O T00 é coberto pelo F0.1. Não crie issues para T22–T25.
+   - Labels: f0, sprint-N e area (core, api, mac, ui, voz).
+
+3. Depois da aprovação, comece pelo F0.1 e siga um passo por vez:
+   - crie uma branch por issue (ex.: f0-1-bootstrap);
+   - leia só as seções de spec que o passo cita; respeite as limitações temporárias da F0 e nada além do escopo dela;
+   - não instale dependências nem crie .xcodeproj; nenhum teste automatizado posta eventos, captura a tela ou usa o microfone;
+   - rode swift build e swift test e mostre a saída real; marque um critério só com evidência; critérios manuais ficam para eu verificar, com instruções passo a passo;
+   - commits atômicos com mensagem "F0.x: <resumo>" (ou "Txx: <resumo>" no backlog) e um PR com "Closes #N".
+
+4. Ao terminar cada passo, pare e me mostre: o que mudou, a saída dos testes, o que eu devo testar à mão neste Mac e os riscos. Não faça merge; eu reviso e faço o merge.
 ```
