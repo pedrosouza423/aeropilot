@@ -2,6 +2,9 @@
 
 Execute **uma tarefa por vez**, em ordem, respeitando as dependências. Cada arquivo `Txx-*.md` traz objetivo, requisitos cobertos, dependências, specs a ler, arquivos, especificação, critérios de aceite, testes e o que fica fora do escopo.
 
+## Marco F0: fatia fina (comece por aqui)
+Antes do T01, execute a [F0 — Fatia fina](F0-fatia-fina.md): um protótipo conversacional executável neste Mac (push-to-talk, balões na tela, ação confirmada a cada passo), em 6 PRs (F0.1–F0.6). A F0 inclui o T00 inteiro e adianta partes de outras tarefas; depois dela, siga a tabela abaixo a partir do T01, ampliando o código existente. Limitações temporárias da F0 estão no arquivo dela.
+
 ## Ordem e dependências
 | ID | Tarefa | Depende de | RFs |
 |---|---|---|---|
@@ -40,6 +43,7 @@ Só comece com autorização explícita do usuário; cada uma pode ser arquivada
 
 ```mermaid
 flowchart LR
+  F0[F0 fatia fina<br/>inclui T00]-.->T01
   T00-->T01 & T07
   T01-->T02 & T03 & T04 & T06
   T01 & T02-->T10

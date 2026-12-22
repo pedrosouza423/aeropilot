@@ -2,6 +2,8 @@
 
 **Depende de:** T11, T14, T15 · **RFs:** RF07 · **Specs:** [07-safety-privacy.md](../specs/07-safety-privacy.md) (Conteúdo do cartão, Decisão, Comportamento do cartão para não perturbar o alvo, Classificação de input), [01-product.md](../specs/01-product.md) (J4, J6, Textos)
 
+> **Após a F0:** o balão de confirmação da [F0](F0-fatia-fina.md#balões) já existe; esta tarefa o completa como o cartão da spec 07 (miniatura, revalidação, classificador de gestos), mantendo o formato de balão ancorado no alvo.
+
 ## Objetivo
 Apresentar **uma ação por cartão** com ação, alvo, miniatura, efeito ou incerteza e risco, sem roubar o foco nem cobrir o alvo, e devolver só decisões comprovadas.
 
