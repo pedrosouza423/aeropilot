@@ -50,7 +50,7 @@ Casos de teste obrigatórios (padrão `maxEdge = 1568`, `maxTokens = 1568`):
 | 1512×982 | 1372×891 |
 
 Tier de alta resolução (`maxEdge = 2576`, `maxTokens = 4784`): 3072×1920 → 2420×1512.
-Além dos valores, os testes validam as 3 inequações e a maximalidade (largura + 1 não cabe).
+Além dos valores, os testes validam as 3 inequações e a maximalidade (largura + 1 não cabe). Largura ou altura ≤ 0 devolvem a entrada sem alteração (F0.2).
 
 ## CoordinateMapper
 ```swift
@@ -63,6 +63,7 @@ public struct CoordinateMapper: Sendable {
 ```
 Fórmulas: `sx = originPt.x + (Double(p.x) + 0.5) * sizePt.width / Double(imageSize.width)` (idem y; `+0.5` mira o centro do pixel). Inversa: `px = Int(floor((sx - originPt.x) * imageW / sizePt.width))`, com clamp em `[0, imageW-1]`.
 Coordenadas do modelo fora da imagem → `MappingError.outOfBounds`, devolvido como `is_error` "Coordenada (x, y) fora da tela (largura W, altura H)." (não fazer clamp silencioso em ações; clamp só em `cursor_position`).
+`toScreenRect` exige `0 ≤ x0 < x1 ≤ w` e `0 ≤ y0 < y1 ≤ h` (`PixelRect`: `x0,y0` inclusivos; `x1,y1` exclusivos) e não soma o `+0.5` do pixel: origem = `originPt + (x0, y0) × escala`, tamanho = `(x1−x0, y1−y0) × escala`. Região inválida → `MappingError.invalidRegion` (mensagem pt-BR; `is_error`). `toPixel` com geometria degenerada (tamanho 0) devolve `(0, 0)` em vez de falhar. *(F0.2: `invalidRegion` é novo; a spec só previa `outOfBounds`.)*
 Testes: ida e volta (erro ≤ 1 px), cantos, fora dos limites, `originPt` diferente de zero, escalas 1389/1536 e 1024/1024.
 
 ## Atuação (CGEventActuator)
@@ -99,8 +100,9 @@ Implementa `InputActuating` sem postar nada: registra a ação (para a UI e o lo
 Parser `KeySpec.parse(_ s: String) throws -> KeyChord`, com `KeyChord { key: KeyCode?; modifiers: Set<Modifier> }`. Regras:
 - Separador `+`; case-insensitive; espaços ignorados nas bordas. Ex.: `"ctrl+s"`, `"super+shift+T"`, `"Return"`, `"cmd+option+esc"`.
 - Um acorde só de modificadores (ex.: `"shift"`) é válido para `hold_key`.
-- Tokens desconhecidos → `KeySpecError.unknownKey(token)`.
-- Normalização para comparação na política: modificadores em ordem fixa `ctrl+alt+shift+super+fn`, depois a tecla em minúsculas (ex.: `"super+q"`).
+- Tokens desconhecidos → `KeySpecError.unknownKey(token)`. Também: `KeySpecError.empty` (texto vazio) e `KeySpecError.multipleKeys(a, b)` (mais de uma tecla não modificadora, ex.: `"a+b"`). Cada erro tem `message` em pt-BR. *(F0.2: os dois últimos são novos; a spec só previa `unknownKey`.)*
+- Normalização para comparação na política (`KeySpec.normalize(_:)`): modificadores em ordem fixa `ctrl+alt+shift+super+fn`, depois o **nome canônico** da tecla em minúsculas, que é o **primeiro token** de cada linha das tabelas abaixo (ex.: `"super+q"`; `Enter`→`return`; `Delete`/`BackSpace`→`backspace`; `Esc`→`escape`). Sinônimos com o mesmo keycode normalizam igual. *(F0.2: define o que "tecla em minúsculas" significa para sinônimos.)*
+- `Modifier.keyCode` (coluna "Keycode" da tabela de modificadores) vive no `AgentCore`; as flags (`.maskCommand` etc.) ficam no `MacPlatform`, porque o `AgentCore` não importa CoreGraphics.
 
 **Modificadores**
 | Tokens aceitos | Modifier | Flag | Keycode (para down/up) |

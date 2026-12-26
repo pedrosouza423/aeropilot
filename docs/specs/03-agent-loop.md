@@ -66,7 +66,7 @@ Esta seção descreve o **adaptador Anthropic** (`AnthropicLLMProvider`), o úni
 
 Headers:
 - `x-api-key: <Keychain>`
-- `anthropic-version: 2023-06-01` (verificar a versão vigente na doc; centralizar numa constante)
+- `anthropic-version: 2023-06-01` (verificar a versão vigente na doc; centralizar numa constante). **Pendente (F0.2, 2026-12-22):** o quick start da doc viva do toolset usa `anthropic-version: 2026-10-21`; decidir e testar no F0.3 (cliente HTTP) antes do primeiro uso real.
 - `content-type: application/json`
 - `anthropic-beta`: só quando houver beta ligado; no MVP, apenas `server-side-fallback-2026-07-01` (D7).
 - **Não** usar `thinking.display: "updates"` nem `"summarized"`: o padrão (`"omitted"`) basta, porque a UI nunca exibe thinking. Notas longas do modelo entre ferramentas podem virar blocos `thinking` vazios em vez de `text`; por isso o prompt exige uma frase **curta** de intenção antes de cada ação. Se ela não vier como `text`, o cartão mostra o aviso de efeito não declarado, o que é seguro.

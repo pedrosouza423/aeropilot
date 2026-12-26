@@ -41,7 +41,8 @@ public enum InputAction: Equatable, Sendable {
   case holdKey(KeyChord, duration: Double) // ≤ 300 s
   case wait(duration: Double)           // ≤ 300 s
 }
-public enum MouseButton: Sendable { case left, right, middle }
+public enum MouseButton: Sendable { case left, right, middle }   // Equatable sintetizado (F0.2)
+// KeyChord { key: KeyCode?; modifiers } e KeyCode { code: UInt16; name: String (canônico) } vivem em Input.swift (F0.2).
 
 /// Converte um tool_use do toolset para InputAction. Falhas viram tool_result de erro.
 public enum ToolsetDecoder {
@@ -427,6 +428,8 @@ Codable fiéis à API, isolados no target `AnthropicClient`; o adaptador `Anthro
 - `ContentBlock` (enum, decodificação por `type`): `text`, `image`, `thinking` (com `thinking` e `signature`), `redacted_thinking`, `tool_use` (`id`, `name`, `input: JSONValue`, `toolset_name?`), `tool_result` (`tool_use_id`, `toolset_name?`, `is_error?`, `content: .string | [ContentBlock]`), `unknown(JSONValue)` (preserva o JSON bruto para reenviar intacto).
 - `MessagesResponse { id, model, role, content: [ContentBlock], stop_reason, stop_details?, usage }`.
 - A decodificação ignora campos desconhecidos; a codificação usa chaves ordenadas.
+
+**Implementação (F0.2).** `ContentBlock` tem os casos `text(TextBlock)`, `image(ImageBlock)`, `thinking(RawBlock)`, `redactedThinking(RawBlock)`, `toolUse(ToolUseBlock)`, `toolResult(ToolResultBlock)` e `unknown(JSONValue)`. `RawBlock` guarda o objeto JSON **bruto** (`JSONValue`) e o reemite sem alteração; a equivalência é estrutural e textual com chaves ordenadas (não é cópia dos bytes recebidos: números inteiros passam por `Double`, o que é exato até 2^53). As mensagens são `WireMessage { role, content: [ContentBlock] }`; `MessagesResponse.stopReason` é `String?` (valor desconhecido é decidido pelo adaptador). `WireCoding.makeEncoder()` usa `.sortedKeys` e `.withoutEscapingSlashes`. Não entram na F0.2: `APIErrorBody`, wire de `GET /v1/models` e `RequestBuilder` (F0.3/T04 completo).
 
 `AgentRequest`/`AgentResponse` no core podem reutilizar esses tipos via um módulo compartilhado ou duplicar o mínimo; a escolha fica com o executor, que deve registrá-la em `02-architecture.md`. Recomendação: o core define `ConversationMessage`/`Block` próprios (subset), e o adaptador traduz; blocos opacos (`thinking`, `unknown`) são carregados como `JSONValue` para garantir reenvio byte-equivalente.
 

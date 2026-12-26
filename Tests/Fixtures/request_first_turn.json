@@ -1,0 +1,22 @@
+{
+  "_comment": "Golden escrito à mão a partir de docs/specs/03-agent-loop.md (Requisição) e 04-interfaces.md (Ferramentas próprias). Conferido com https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool.md em 2026-12-22. Imagem fake. O campo _comment é removido antes da comparação.",
+  "model": "claude-sonnet-5-5",
+  "max_tokens": 16000,
+  "thinking": {"type": "adaptive"},
+  "output_config": {"effort": "medium"},
+  "system": [{"type": "text", "text": "<system prompt v1>", "cache_control": {"type": "ephemeral"}}],
+  "tools": [
+    {"type": "computer_toolset_20260801", "cache_control": {"type": "ephemeral"}},
+    {"name": "ask_user", "description": "Faz uma pergunta ao usuário e espera a resposta. Use para esclarecer pedidos ambíguos e para pedir confirmação antes de ações consequentes ou difíceis de desfazer (enviar, comprar, apagar, publicar, aceitar termos, alterar configurações do sistema). A resposta chega como texto; se o usuário não responder ou negar, isso será informado.", "strict": true,
+     "input_schema": {"type": "object", "properties": {"question": {"type": "string", "description": "Pergunta curta e objetiva, em português."}, "kind": {"type": "string", "enum": ["clarification", "confirmation"]}, "details": {"type": ["string", "null"], "description": "Contexto adicional, por exemplo exatamente o que será enviado ou apagado."}}, "required": ["question", "kind", "details"], "additionalProperties": false}},
+    {"name": "open_application", "description": "Abre (ou traz para frente) um aplicativo do Mac pelo nome, por exemplo \"TextEdit\", \"Safari\", \"Notas\". Mais rápido e confiável que clicar no Dock ou usar o Spotlight.", "strict": true,
+     "input_schema": {"type": "object", "properties": {"name": {"type": "string", "description": "Nome do aplicativo como aparece no Finder."}}, "required": ["name"], "additionalProperties": false}}
+  ],
+  "tool_choice": {"type": "auto", "disable_parallel_tool_use": true},
+  "messages": [
+    {"role": "user", "content": [
+      {"type": "text", "text": "abra o TextEdit\n\n[Contexto: app em primeiro plano: Finder; tela 1389×868 px]"},
+      {"type": "image", "source": {"type": "base64", "media_type": "image/jpeg", "data": "/9j/AAAA"}}
+    ]}
+  ]
+}

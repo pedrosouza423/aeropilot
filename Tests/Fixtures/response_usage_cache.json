@@ -1,0 +1,7 @@
+{
+  "_comment": "Formato conforme docs/specs/03-agent-loop.md (Resposta) e https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool.md, conferido em 2026-12-22. Exemplo escrito à mão (não é captura real da API).",
+  "id": "msg_05", "type": "message", "role": "assistant", "model": "claude-opus-5-5",
+  "content": [{"type": "text", "text": "ok"}],
+  "stop_reason": "end_turn",
+  "usage": {"input_tokens": 100, "output_tokens": 20, "cache_creation_input_tokens": 4520, "cache_read_input_tokens": 38400, "cache_creation": {"ephemeral_5m_input_tokens": 4520}}
+}
