@@ -20,7 +20,7 @@ let package = Package(
         ),
         .testTarget(name: "AgentCoreTests", dependencies: ["AgentCore"]),
         .testTarget(name: "AnthropicClientTests", dependencies: ["AnthropicClient", "AgentCore"]),
-        .testTarget(name: "MacPlatformTests", dependencies: ["MacPlatform"]),
+        .testTarget(name: "MacPlatformTests", dependencies: ["MacPlatform", "AgentCore"]),
     ],
     swiftLanguageModes: [.v6]
 )
