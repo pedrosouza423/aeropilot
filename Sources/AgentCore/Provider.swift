@@ -127,3 +127,10 @@ public protocol LLMProviding: Sendable {
     var descriptor: ProviderDescriptor { get }
     func send(_ request: AgentRequest) async throws -> AgentResponse
 }
+
+/// Fornece a API key sem expor onde ela mora (Keychain no app, fake nos testes).
+/// Nunca logar nem imprimir o valor.
+public protocol APIKeyProviding: Sendable {
+    /// `nil` quando não há chave salva.
+    func apiKey() throws -> String?
+}
