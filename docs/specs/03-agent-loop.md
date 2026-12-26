@@ -66,7 +66,7 @@ Esta seção descreve o **adaptador Anthropic** (`AnthropicLLMProvider`), o úni
 
 Headers:
 - `x-api-key: <Keychain>`
-- `anthropic-version: 2023-06-01` (verificar a versão vigente na doc; centralizar numa constante). **Pendente (F0.2, 2026-12-22):** o quick start da doc viva do toolset usa `anthropic-version: 2026-10-21`; decidir e testar no F0.3 (cliente HTTP) antes do primeiro uso real.
+- `anthropic-version: 2026-10-21` (constante única `AnthropicHTTPClient.apiVersion`). **Decidido na F0.3 (2026-12-22):** a doc viva (página de versionamento e quick start do toolset) usa e recomenda `2026-10-21`; `2023-06-01` consta no histórico, mas a doc não diz se ainda é aceito. Validar no teste live (`AEROPILOT_LIVE_TEST=1`).
 - `content-type: application/json`
 - `anthropic-beta`: só quando houver beta ligado; no MVP, apenas `server-side-fallback-2026-07-01` (D7).
 - **Não** usar `thinking.display: "updates"` nem `"summarized"`: o padrão (`"omitted"`) basta, porque a UI nunca exibe thinking. Notas longas do modelo entre ferramentas podem virar blocos `thinking` vazios em vez de `text`; por isso o prompt exige uma frase **curta** de intenção antes de cada ação. Se ela não vier como `text`, o cartão mostra o aviso de efeito não declarado, o que é seguro.
@@ -141,8 +141,8 @@ Uma única mensagem `user` com **todos** os `tool_result` do lote, na ordem dos 
 ### Erros e retries (AnthropicHTTPClient)
 | Situação | Ação |
 |---|---|
-| 429 | Esperar `retry-after` (ou backoff), até 3 tentativas |
-| 500, 502, 503, 529, timeout, conexão | Backoff exponencial 1 s, 2 s, 4 s (+ jitter), até 3 tentativas |
+| 429 | Esperar `retry-after` em segundos (limitado a 60 s; sem o header, backoff), até 3 novas tentativas. *(F0.3: "até 3 tentativas" = 3 retries após a 1ª, ou seja, até 4 requisições; um 429 de teto de gasto não tem `retry-after` e continua falhando até o acesso voltar.)* |
+| 500, 502, 503, 529, timeout, conexão | Backoff exponencial 1 s, 2 s, 4 s (+ jitter de até 25%), até 3 novas tentativas. Outros 5xx (ex.: 504) e outros 4xx não repetem |
 | 400 | Sem retry; `failed(.api(.invalidRequest(message)))`; logar o `error.message` |
 | 401 / 403 | Sem retry; `failed(.api(.auth))`; UI leva ao onboarding |
 | 413 | Sem retry; erro claro (imagem grande demais indica bug no redimensionamento) |
