@@ -4,6 +4,7 @@ public enum KeySpecError: Error, Equatable, Sendable {
     case empty
     case unknownKey(String)
     case multipleKeys(String, String)
+    case notAModifier(String)
 
     /// Texto em pt-BR para o `tool_result` de erro.
     public var message: String {
@@ -11,6 +12,7 @@ public enum KeySpecError: Error, Equatable, Sendable {
         case .empty: return "Atalho vazio."
         case let .unknownKey(t): return "Tecla desconhecida: \"\(t)\"."
         case let .multipleKeys(a, b): return "O atalho tem mais de uma tecla (\"\(a)\" e \"\(b)\")."
+        case let .notAModifier(t): return "\"\(t)\" não é um modificador (use shift, ctrl, alt, super ou fn)."
         }
     }
 }
@@ -42,6 +44,15 @@ public enum KeySpec {
             }
         }
         return KeyChord(key: key, modifiers: modifiers)
+    }
+
+    /// Só modificadores (ex.: `"shift"`, `"ctrl+shift"`), como no campo `text` de cliques e scroll.
+    /// Texto vazio = nenhum modificador.
+    public static func parseModifiers(_ spec: String) throws(KeySpecError) -> Set<Modifier> {
+        if spec.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty { return [] }
+        let chord = try parse(spec)
+        if let key = chord.key { throw .notAModifier(key.name) }
+        return chord.modifiers
     }
 
     /// Forma normalizada para comparação: modificadores em ordem fixa

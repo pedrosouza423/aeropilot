@@ -69,6 +69,8 @@ Mapeamento de membros → `InputAction`:
 
 Modificadores em `text` de clique/scroll: `shift`, `ctrl`, `alt`, `super` (e sinônimos de [05](05-perception-actuation.md#tabela-keyspec)), unidos por `+`. Entradas inválidas ou fora dos limites → `ToolInputError` com mensagem legível, devolvida como `is_error`.
 
+**F0.3:** `ToolsetDecoder` decodifica só os 10 membros suportados na F0 (`screenshot`, `left_click`, `right_click`, `double_click`, `mouse_move`, `type`, `key`, `scroll`, `wait`, `cursor_position`); os demais 7 e nomes desconhecidos lançam `ToolInputError.unsupportedMember` (o adaptador os devolve como `TurnItem.unsupported`, e o loop responde `is_error` "Ação não suportada nesta versão."). Limites decididos: `scroll_amount` 1…100; `key` exige uma tecla (só modificadores é inválido; vale só para `hold_key`); coordenadas só com inteiros. `APIKeyProviding { func apiKey() throws -> String? }` vive no `AgentCore` e é implementado pelo `KeychainStore` (MacPlatform).
+
 `JSONValue`: enum Codable genérico (`null/bool/number/string/array/object`) para inputs e blocos desconhecidos.
 
 ## Política

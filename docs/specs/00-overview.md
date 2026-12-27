@@ -64,7 +64,7 @@ Cada uma tem um **padrão provisório**, que o executor usa até o usuário deci
 | ~~D13~~ | Primeiro marco executável | **Decidido (usuário, 2026-12-22):** fatia fina [F0](../backlog/F0-fatia-fina.md) antes do T01: protótipo conversacional (push-to-talk + balões na tela), confirmação de toda ação mutante, dry-run inicial, limitações temporárias documentadas | — |
 | ~~D14~~ | Respostas faladas (TTS) | **Decidido:** opcional desde a F0, desligado por padrão (`voice.speakReplies = false`) | — |
 | ~~D8~~ | Modo de confirmação padrão | **Decidido (usuário, 2026-12-22):** `.all`, ou seja, confirmar toda ação mutante, uma por vez, com revalidação; o usuário pode mudar para `.riskyOnly` depois, com aviso | — |
-| D7 | `fallbacks: "default"` (beta `server-side-fallback-2026-07-01`) | Ligado, se a doc viva confirmar que o fallback aceita o toolset; senão, desligado | Executor valida em T05 e registra aqui |
+| ~~D7~~ | `fallbacks: "default"` (beta `server-side-fallback-2026-07-01`) | **Resolvida na F0.3 (2026-12-22): desligado.** A doc viva não confirma que o modelo de fallback aceita o computer toolset; sem confirmação, fica desligado (ver CHANGELOG). Reavaliar só com teste live | — |
 
 ## Mapa das specs
 | Arquivo | Conteúdo |
