@@ -27,8 +27,6 @@ struct APIKeyView: View {
             Divider()
             Button("Sair") { NSApplication.shared.terminate(nil) }.keyboardShortcut("q")
         }
-        .padding(12)
-        .frame(width: 320)
         .onAppear(perform: refresh)
     }
 

@@ -10,6 +10,7 @@
 - Erros: sem permissão → `PerceptionError.permissionDenied`; tela bloqueada ou indisponível → `PerceptionError.unavailable`. O dispatcher devolve: `"Error: Failed to capture screenshot. Display may be locked or unavailable."`.
 
 ### Zoom
+*(F0.4: `zoom` lança `PerceptionError.unsupported` até o T08.)*
 `zoom(region)` recebe a região em **pixels da imagem completa**. Converte para pontos com o `CoordinateMapper`, captura essa área com `SCStreamConfiguration.sourceRect` em **resolução nativa** (escala Retina, `width/height = rect × backingScaleFactor`) e redimensiona com `ImageSizing.fit`. As coordenadas que o modelo usar depois continuam no espaço da **captura completa**; a geometria da sessão não muda. Região inválida (x1 ≤ x0, fora da imagem) → `is_error`.
 
 ## Capturas locais para confirmação e revalidação
@@ -73,6 +74,7 @@ Testes: ida e volta (erro ≤ 1 px), cantos, fora dos limites, `originPt` difere
 - **Antes de cada `post`**, checar `isCancelled`; se `true`, lançar `CancellationError` (sem postar).
 - Rastrear o estado pressionado (modificadores e botão esquerdo) e soltar tudo em `cancelAll()` e em qualquer erro.
 - Requer Acessibilidade (`AXIsProcessTrusted()`); sem ela → `ActuationError.permissionDenied`.
+- *(F0.4)* `drag`, `left_mouse_down/up` e `hold_key` lançam `ActuationError.unsupported` até o T09. Eventos de tecla de modificador chegam ao sistema como `flagsChanged` (conversão do próprio CGEvent).
 
 ### Mouse
 | Ação | Implementação |
