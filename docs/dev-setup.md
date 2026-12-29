@@ -33,3 +33,13 @@ tccutil reset Microphone dev.aeropilot.app
 tccutil reset SpeechRecognition dev.aeropilot.app
 ```
 Depois reabra o app e conceda de novo em Ajustes do Sistema → Privacidade e Segurança.
+
+## Verificação manual da F0.4 (permissões, captura, atuador)
+Os testes automatizados não tocam o sistema real; estes passos sim, e são seus.
+```sh
+scripts/bundle.sh
+open --env AEROPILOT_DEBUG_SAVE_SCREENSHOT=1 --env AEROPILOT_REAL_INPUT_TEST=1 build/AeroPilot.app
+```
+- `AEROPILOT_DEBUG_SAVE_SCREENSHOT=1`: o botão "Capturar em 5 s" grava a captura em `~/AeroPilotSandbox/ultima-captura.jpg` (só para você inspecionar; sem a variável nada vai ao disco).
+- `AEROPILOT_REAL_INPUT_TEST=1`: mostra "Teste REAL do atuador", que **move o cursor de verdade** (exige Acessibilidade). Sem a variável o botão não existe.
+- O AeroPilot em primeiro plano é um app bloqueado (spec 07); por isso a captura de teste espera 5 s para você trocar de app.

@@ -57,7 +57,7 @@ Avaliação determinística **imediatamente antes de cada ação**, com o contex
 
 - O "app alvo" é o dono da janela sob o ponto (para ações com coordenada) ou o app em primeiro plano (para teclado).
 - **Navegadores** (`browserApps`, para R7 e para os avisos): Safari, Chrome, Firefox, Arc, Edge, Brave, Opera, além de apps Electron conhecidos (Slack, Discord, VS Code) que renderizam conteúdo web.
-- Antes de **qualquer captura** (inicial, `screenshot`, `zoom`, anexada ou de revalidação), se o `frontmostApp` estiver bloqueado, a captura não é feita: o agente vai para `paused(.blockedApp)`.
+- Antes de **qualquer captura** (inicial, `screenshot`, `zoom`, anexada ou de revalidação), se o `frontmostApp` estiver bloqueado, a captura não é feita: o agente vai para `paused(.blockedApp)`. *(F0.4: a checagem roda antes e depois de pedir a imagem; se um app bloqueado assumiu o primeiro plano no meio, a imagem é descartada. Só o app em primeiro plano é checado; `appUnderTarget` entra com o T14.)*
 
 ### `dangerousChords` padrão (normalizados)
 `super+q` (sair do app), `super+w` (fechar janela), `super+backspace` (mover para o Lixo no Finder), `shift+super+backspace` (esvaziar o Lixo), `alt+shift+super+backspace`, `alt+super+escape` (forçar encerrar), `ctrl+super+q` (bloquear a tela), `shift+super+q` (encerrar sessão), `super+delete_forward`.
